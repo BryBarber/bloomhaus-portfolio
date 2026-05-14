@@ -289,8 +289,43 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-black text-gray-400 py-12 px-8 text-center border-t border-white/10">
-        <p className="text-sm">© {new Date().getFullYear()} bloomhaus studio. All rights reserved.</p>
+      <footer className="bg-black text-white py-16 px-8 border-t border-white/10">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+          <div>
+            <p className="text-lg font-serif font-bold mb-1">bloomhaus studio</p>
+            <p className="text-sm text-gray-400">Craft-driven mobile &amp; web products for brands that mean it.</p>
+          </div>
+          <div className="flex flex-col md:flex-row items-start md:items-center gap-6 text-sm text-gray-400">
+            <a
+              href="mailto:hello@bloomhaus.studio"
+              className="hover:text-white transition-colors"
+              data-testid="footer-email"
+            >
+              hello@bloomhaus.studio
+            </a>
+            <a
+              href="https://instagram.com/bloomhausstudio"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+              data-testid="footer-instagram"
+            >
+              Instagram
+            </a>
+            <a
+              href="https://linkedin.com/company/bloomhaus-studio"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+              data-testid="footer-linkedin"
+            >
+              LinkedIn
+            </a>
+          </div>
+        </div>
+        <div className="max-w-7xl mx-auto mt-10 pt-8 border-t border-white/10">
+          <p className="text-xs text-gray-600">© {new Date().getFullYear()} bloomhaus studio. All rights reserved.</p>
+        </div>
       </footer>
     </div>
   );
