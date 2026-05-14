@@ -48,117 +48,152 @@ export default function Home() {
 
       <main className="relative z-10">
         {/* Hero Section */}
-        <section className="relative h-screen w-full flex flex-col items-center justify-center pt-20 overflow-hidden" id="work">
-          {/* Draggable carousel track */}
-          <div
-            className="relative w-full flex items-center justify-center"
-            style={{ height: "75vh" }}
-          >
-            {projects.map((project, index) => {
-              const offset = index - activeProject;
-              const wrappedOffset =
-                offset > projects.length / 2
-                  ? offset - projects.length
-                  : offset < -projects.length / 2
-                  ? offset + projects.length
-                  : offset;
-
-              const isVisible = Math.abs(wrappedOffset) <= 1;
-              if (!isVisible) return null;
-
-              const isActive = wrappedOffset === 0;
-              const xPos = wrappedOffset * 440;
-              const scale = isActive ? 1 : 0.78;
-              const opacity = isActive ? 1 : 0.5;
-              const zIndex = isActive ? 10 : 5;
-
-              return (
-                <motion.div
-                  key={project.id}
-                  className="absolute rounded-3xl overflow-hidden shadow-2xl"
-                  style={{
-                    width: "min(800px, 90vw)",
-                    aspectRatio: "4/3",
-                    zIndex,
-                    cursor: isActive ? "grab" : "pointer",
-                    touchAction: isActive ? "none" : "auto",
-                  }}
-                  animate={{ x: xPos, scale, opacity }}
-                  transition={{ type: "spring", stiffness: 220, damping: 24 }}
-                  drag={isActive ? "x" : false}
-                  dragConstraints={{ left: 0, right: 0 }}
-                  dragElastic={0.15}
-                  onDragEnd={isActive ? handleDragEnd : undefined}
-                  whileDrag={{ cursor: "grabbing" }}
-                  onClick={() => !isActive && goTo(index)}
-                  data-testid={`hero-card-${project.id}`}
-                >
-                  <img
-                    src={project.image}
-                    alt={project.name}
-                    className="w-full h-full object-cover pointer-events-none select-none"
-                    draggable={false}
-                  />
-                  <div className="absolute inset-0 bg-black/20 pointer-events-none" />
-                  {isActive && (
-                    <motion.div
-                      className="absolute inset-x-0 bottom-0 p-10 bg-gradient-to-t from-black/80 via-black/40 to-transparent text-white pointer-events-none"
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.15 }}
-                    >
-                      <div className="flex items-center gap-3 mb-3">
-                        <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-semibold tracking-wider uppercase">
-                          {project.platform}
-                        </span>
-                      </div>
-                      <h2 className="text-5xl font-serif font-bold mb-3">{project.name}</h2>
-                      <p className="text-base font-sans text-white/85 max-w-lg leading-relaxed">
-                        {project.tagline}
-                      </p>
-                    </motion.div>
-                  )}
-                </motion.div>
-              );
-            })}
-          </div>
-
-          {/* Carousel controls */}
-          <div className="flex gap-4 items-center mt-6">
-            <button
-              onClick={() => goTo(activeProject - 1)}
-              className="w-12 h-12 rounded-full border border-black/10 flex items-center justify-center hover:bg-black/5 transition-colors"
-              data-testid="carousel-prev"
-              aria-label="Previous project"
+        <section
+          className="relative h-screen w-full overflow-hidden flex flex-col"
+          id="work"
+        >
+          {/* Blurred fullscreen background — transitions with active project */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`bg-${activeProject}`}
+              className="absolute inset-0 z-0"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.6 }}
             >
-              <ChevronRight className="w-5 h-5 rotate-180" />
-            </button>
-            <div className="text-sm font-medium tracking-widest tabular-nums">
-              {activeProject + 1} / {projects.length}
-            </div>
-            <button
-              onClick={() => goTo(activeProject + 1)}
-              className="w-12 h-12 rounded-full border border-black/10 flex items-center justify-center hover:bg-black/5 transition-colors"
-              data-testid="carousel-next"
-              aria-label="Next project"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
-
-          {/* Dot indicators */}
-          <div className="flex gap-1.5 mt-4">
-            {projects.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => goTo(i)}
-                className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
-                  i === activeProject ? "bg-black w-4" : "bg-black/20"
-                }`}
-                data-testid={`dot-indicator-${i}`}
-                aria-label={`Go to project ${i + 1}`}
+              <img
+                src={projects[activeProject].image}
+                alt=""
+                aria-hidden
+                className="w-full h-full object-cover scale-110"
+                style={{ filter: "blur(28px)" }}
+                draggable={false}
               />
-            ))}
+              {/* Dark overlay */}
+              <div className="absolute inset-0 bg-black/55" />
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Content layer */}
+          <div className="relative z-10 flex flex-col h-full pt-20">
+
+            {/* Project title — top center */}
+            <div className="flex-1 flex flex-col items-center justify-center pb-4 px-8">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`title-${activeProject}`}
+                  className="text-center"
+                  initial={{ opacity: 0, y: -16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 16 }}
+                  transition={{ duration: 0.35 }}
+                >
+                  <span className="block text-white/60 text-xs font-bold tracking-[0.25em] uppercase mb-3">
+                    {projects[activeProject].platform}
+                  </span>
+                  <h2
+                    className="font-serif font-bold text-white leading-none"
+                    style={{ fontSize: "clamp(3rem, 10vw, 7rem)" }}
+                    data-testid="hero-title"
+                  >
+                    {projects[activeProject].name}
+                  </h2>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* Three-card carousel row */}
+            <div
+              className="relative flex items-center justify-center w-full overflow-visible"
+              style={{ height: "220px" }}
+            >
+              {projects.map((project, index) => {
+                const offset = index - activeProject;
+                const wrappedOffset =
+                  offset > projects.length / 2
+                    ? offset - projects.length
+                    : offset < -projects.length / 2
+                    ? offset + projects.length
+                    : offset;
+
+                const isVisible = Math.abs(wrappedOffset) <= 1;
+                if (!isVisible) return null;
+
+                const isActive = wrappedOffset === 0;
+                const xPos = wrappedOffset * 230;
+                const scale = isActive ? 1 : 0.82;
+                const opacity = isActive ? 1 : 0.55;
+                const zIndex = isActive ? 10 : 5;
+
+                return (
+                  <motion.div
+                    key={project.id}
+                    className="absolute rounded-2xl overflow-hidden shadow-2xl"
+                    style={{
+                      width: "min(280px, 42vw)",
+                      aspectRatio: "4/3",
+                      zIndex,
+                      cursor: isActive ? "grab" : "pointer",
+                      touchAction: isActive ? "none" : "auto",
+                      outline: isActive ? `2px solid rgba(255,255,255,0.6)` : "none",
+                      outlineOffset: "3px",
+                    }}
+                    animate={{ x: xPos, scale, opacity }}
+                    transition={{ type: "spring", stiffness: 220, damping: 24 }}
+                    drag={isActive ? "x" : false}
+                    dragConstraints={{ left: 0, right: 0 }}
+                    dragElastic={0.15}
+                    onDragEnd={isActive ? handleDragEnd : undefined}
+                    whileDrag={{ cursor: "grabbing" }}
+                    onClick={() => !isActive && goTo(index)}
+                    data-testid={`hero-card-${project.id}`}
+                  >
+                    <img
+                      src={project.image}
+                      alt={project.name}
+                      className="w-full h-full object-cover pointer-events-none select-none"
+                      draggable={false}
+                    />
+                    <div className="absolute inset-0 bg-black/10 pointer-events-none" />
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            {/* Tagline — bottom center */}
+            <div className="flex flex-col items-center pb-10 pt-8 px-8 gap-4">
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={`tag-${activeProject}`}
+                  className="text-white/80 text-center font-sans text-sm tracking-wide max-w-lg leading-relaxed"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.3 }}
+                  data-testid="hero-tagline"
+                >
+                  {projects[activeProject].tagline}
+                </motion.p>
+              </AnimatePresence>
+
+              {/* Dot indicators */}
+              <div className="flex gap-1.5">
+                {projects.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => goTo(i)}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      i === activeProject
+                        ? "bg-white w-5"
+                        : "bg-white/30 w-1.5"
+                    }`}
+                    data-testid={`dot-indicator-${i}`}
+                    aria-label={`Go to project ${i + 1}`}
+                  />
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
