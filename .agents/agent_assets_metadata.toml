@@ -1,0 +1,74 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "hQKfMfPzCCgdpd72Ta8vE"
+uri = "file://artifacts/bloomhaus-portfolio/public/images/project-1.png"
+type = "image"
+title = "Abstract GrocerAI app art"
+
+[[generated]]
+id = "upO4K1e72FtEbeDHx4mxJ"
+uri = "file://artifacts/bloomhaus-portfolio/public/images/project-2.png"
+type = "image"
+title = "Abstract Bloom app art"
+
+[[generated]]
+id = "zuA2nVySRCHiHUqEEdFC3"
+uri = "file://artifacts/bloomhaus-portfolio/public/images/project-3.png"
+type = "image"
+title = "Abstract VIZI app art"
+
+[[generated]]
+id = "Eg-CaHXtyKMPBauoQG9EP"
+uri = "file://artifacts/bloomhaus-portfolio/public/images/project-4.png"
+type = "image"
+title = "Abstract HypeLink app art"
+
+[[generated]]
+id = "PYM9jkMdHWzZTjTDY5Vrx"
+uri = "file://artifacts/bloomhaus-portfolio/public/images/project-5.png"
+type = "image"
+title = "Abstract LoomaAgent app art"
+
+[[generated]]
+id = "gLIAksMUL7nR1kHNKZ_eF"
+uri = "file://artifacts/bloomhaus-portfolio/public/images/project-6.png"
+type = "image"
+title = "Abstract QUE app art"
+
+[[generated]]
+id = "aQjQGUS3fXs951hTZUBbH"
+uri = "file://artifacts/bloomhaus-portfolio/public/images/project-7.png"
+type = "image"
+title = "Abstract ASL Live app art"
+
+[[generated]]
+id = "3YNpO2VU2S0fzEhRd6J2e"
+uri = "file://artifacts/bloomhaus-portfolio/public/images/project-8.png"
+type = "image"
+title = "Abstract CurbVision app art"
+
+[[generated]]
+id = "H5wyW01cUav8pjcoQbT9y"
+uri = "file://artifacts/bloomhaus-portfolio/public/images/project-9.png"
+type = "image"
+title = "Abstract HypeSync app art"
+
+[[generated]]
+id = "rVV1PXWiP3_IRZunBTjYi"
+uri = "file://artifacts/bloomhaus-portfolio/public/images/project-10.png"
+type = "image"
+title = "Abstract Feedly app art"
+
+[[generated]]
+id = "kuJfydYSCLS2GyR4ju_pu"
+uri = "file://artifacts/bloomhaus-portfolio/public/images/project-11.png"
+type = "image"
+title = "Abstract ChatLingual app art"
+
+[[generated]]
+id = "aaTRVvjPPOv8pRg6cnf-r"
+uri = "file://artifacts/bloomhaus-portfolio/public/images/project-12.png"
+type = "image"
+title = "Abstract Fractal app art"

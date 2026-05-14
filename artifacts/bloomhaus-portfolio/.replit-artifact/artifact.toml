@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "bloomhaus studio"
+version = "1.0.0"
+id = "artifacts/bloomhaus-portfolio"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19075
+
+[services.development]
+run = "pnpm --filter @workspace/bloomhaus-portfolio run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/bloomhaus-portfolio", "run", "build" ]
+publicDir = "artifacts/bloomhaus-portfolio/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19075"
+BASE_PATH = "/"
