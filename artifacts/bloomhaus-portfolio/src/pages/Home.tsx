@@ -1,5 +1,5 @@
-import { useState, useRef } from "react";
-import { motion, AnimatePresence, useMotionValue, useTransform, PanInfo } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence, PanInfo } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 import { projects } from "@/data/projects";
 
@@ -7,8 +7,6 @@ const SWIPE_THRESHOLD = 80;
 
 export default function Home() {
   const [activeProject, setActiveProject] = useState(0);
-  const dragX = useMotionValue(0);
-  const dragConstraintsRef = useRef(null);
 
   function goTo(index: number) {
     setActiveProject((index + projects.length) % projects.length);
@@ -53,7 +51,6 @@ export default function Home() {
         <section className="relative h-screen w-full flex flex-col items-center justify-center pt-20 overflow-hidden" id="work">
           {/* Draggable carousel track */}
           <div
-            ref={dragConstraintsRef}
             className="relative w-full flex items-center justify-center"
             style={{ height: "75vh" }}
           >
